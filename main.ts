@@ -20,6 +20,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const CALL =
   "Bitcoin reclaims $48,000 by Sunday: forced sellers are exhausted and the 13% flush just cleared a week of leveraged longs.";
 
+// Guard the competition contract before writing: one line, 1-160 chars,
+// no trailing newline. A violation fails loudly instead of silently
+// submitting an entry the judge cannot score.
+if (CALL.length < 1 || CALL.length > 160 || CALL.includes("\n")) {
+  throw new Error(
+    `CALL violates the one-line contract: ${CALL.length} chars, newline=${CALL.includes("\n")}`,
+  );
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", CALL, "utf8");
 console.log(`Wrote ${CALL.length} characters to /output/entry.txt`);
